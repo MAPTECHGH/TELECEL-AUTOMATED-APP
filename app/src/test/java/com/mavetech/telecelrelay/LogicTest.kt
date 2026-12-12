@@ -22,6 +22,10 @@ class LogicTest {
         assertNotNull(ok)
         assertEquals("https://redbundle.top", ok!!.first)
         assertEquals(token, ok.second)
+        // maptel's QR code (Maptel Relay build) is read the same way; other apps' links are not.
+        val m = Format.parsePairLink("maptelrelay://pair?site=https%3A%2F%2Fmaptel.top&code=$token")
+        assertEquals("https://maptel.top", m!!.first)
+        assertNull(Format.parsePairLink("otherapp://pair?site=https%3A%2F%2Fmaptel.top&code=$token"))
     }
 
     @Test
@@ -29,8 +33,6 @@ class LogicTest {
         assertNull(Format.parsePairLink("https://redbundle.top"))
         assertNull(Format.parsePairLink("telecelrelay://pair?site=https%3A%2F%2Fx.com&code=12345678")) // short codes are typed, not scanned
         assertNull(Format.parsePairLink("telecelrelay://pair?code=AbCdEfGhIjKlMnOpQrStUvWxYz0123456789"))
-        assertNotNull(Format.parsePairLink("maptelrelay://pair?site=https%3A%2F%2Fmaptel.top&code=$token"))
-        assertNull(Format.parsePairLink("otherapp://pair?site=https%3A%2F%2Fmaptel.top&code=$token"))
         assertNull(Format.parsePairLink("telecelrelay://pair?site=ftp%3A%2F%2Fx.com&code=AbCdEfGhIjKlMnOpQrStUvWxYz0123456789"))
         assertNull(Format.parsePairLink("telecelrelay://pair?site=https%3A%2F%2Fx.com&code=AbCdEf<script>IjKlMnOpQrStUvWxYz0123"))
     }
