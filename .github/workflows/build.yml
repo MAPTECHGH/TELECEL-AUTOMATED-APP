@@ -38,6 +38,18 @@ jobs:
               where = (loc.get('file','').split('/app/')[-1] + ':' + loc.get('line','')) if loc is not None else ''
               print('LINT', i.get('severity'), i.get('id'), where, '-', i.get('message'))
           PY
+      - name: Maptel Relay build (same code, own name and app ID)
+        run: |
+          mkdir -p maptel
+          cp app/build/outputs/apk/release/app-release.apk telecel-release.apk
+          gradle --no-daemon -Pmaptel=true assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk maptel/MaptelRelay.apk
+          cp telecel-release.apk app/build/outputs/apk/release/app-release.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MaptelRelay
+          path: maptel/
+          retention-days: 90
       - name: Collect files
         run: |
           mkdir out

@@ -62,10 +62,10 @@ object Format {
         return "${f.format(n)} GB"
     }
 
-    /** Pairing link inside the site's QR code: telecelrelay://pair?site=https%3A%2F%2F…&code=… */
+    /** Pairing link inside the site's QR code: telecelrelay://pair?… (redbundle) or maptelrelay://pair?… (maptel). */
     fun parsePairLink(raw: String): Pair<String, String>? {
         val t = raw.trim()
-        if (!t.startsWith("telecelrelay://pair?")) return null
+        if (!t.startsWith("telecelrelay://pair?") && !t.startsWith("maptelrelay://pair?")) return null
         val query = t.substringAfter('?')
         val params = query.split('&').mapNotNull {
             val i = it.indexOf('=')

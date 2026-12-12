@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Telecel Relay</string>
     <string name="logo_desc">Site logo</string>
     <string name="loading">Loading…</string>
     <string name="retry">Try again</string>
@@ -62,7 +61,7 @@
     <string name="pairing">Pairing…</string>
     <string name="site_error">Enter the site address, starting with https://</string>
     <string name="code_error">The pairing code has 8 digits.</string>
-    <string name="qr_wrong">That isn\'t a Telecel Relay QR code. Use the one from Admin → Relay phone → QR code login.</string>
+    <string name="qr_wrong">That isn\'t a relay QR code. Use the one from Admin → Relay phone (or Owner console → Relay phones) → QR code login.</string>
     <string name="qr_unavailable">The scanner couldn\'t start. Update Google Play services, or use the pairing code instead.</string>
     <string name="confirm_pair_title">Pair with this site?</string>
     <string name="confirm_pair_text">This phone will send Telecel requests for, and show orders from:\n\n%1$s\n\nOnly continue if this is your website.</string>
@@ -82,7 +81,7 @@
 
     <!-- Lock -->
     <string name="unlock">Unlock</string>
-    <string name="unlock_title">Unlock Telecel Relay</string>
+    <string name="unlock_title">Unlock the relay app</string>
     <string name="unlock_subtitle">Use your fingerprint, face or the phone\'s PIN</string>
     <string name="lock_message">The app is locked. Orders show customers\' numbers.</string>
     <string name="lock_failed">Not unlocked: %1$s</string>

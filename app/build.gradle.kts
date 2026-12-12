@@ -3,6 +3,11 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 
+// Two builds from the same code, so both can sit on one phone and you can tell them apart:
+//   gradle assembleRelease                → "Telecel Relay" (redbundle.top), app ID com.mavetech.telecelrelay
+//   gradle -Pmaptel=true assembleRelease  → "Maptel Relay"  (maptel.top),   app ID com.mavetech.telecelrelay.maptel
+val maptel = (project.findProperty("maptel") as String?) == "true"
+
 android {
     namespace = "com.mavetech.telecelrelay"
     compileSdk = 36
@@ -13,7 +18,11 @@ android {
         minSdk = 26
         targetSdk = 36
         versionCode = 3
-        versionName = "2.0.0"
+        versionName = if (maptel) "2.0.0-maptel" else "2.0.0"
+        if (maptel) applicationIdSuffix = ".maptel"
+        resValue("string", "app_name", if (maptel) "Maptel Relay" else "Telecel Relay")
+        // QR code login link this build opens from other scanners (its own scanner accepts both).
+        manifestPlaceholders["pairScheme"] = if (maptel) "maptelrelay" else "telecelrelay"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 

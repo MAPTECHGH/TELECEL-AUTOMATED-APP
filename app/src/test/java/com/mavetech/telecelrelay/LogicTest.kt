@@ -29,6 +29,8 @@ class LogicTest {
         assertNull(Format.parsePairLink("https://redbundle.top"))
         assertNull(Format.parsePairLink("telecelrelay://pair?site=https%3A%2F%2Fx.com&code=12345678")) // short codes are typed, not scanned
         assertNull(Format.parsePairLink("telecelrelay://pair?code=AbCdEfGhIjKlMnOpQrStUvWxYz0123456789"))
+        assertNotNull(Format.parsePairLink("maptelrelay://pair?site=https%3A%2F%2Fmaptel.top&code=$token"))
+        assertNull(Format.parsePairLink("otherapp://pair?site=https%3A%2F%2Fmaptel.top&code=$token"))
         assertNull(Format.parsePairLink("telecelrelay://pair?site=ftp%3A%2F%2Fx.com&code=AbCdEfGhIjKlMnOpQrStUvWxYz0123456789"))
         assertNull(Format.parsePairLink("telecelrelay://pair?site=https%3A%2F%2Fx.com&code=AbCdEf<script>IjKlMnOpQrStUvWxYz0123"))
     }
