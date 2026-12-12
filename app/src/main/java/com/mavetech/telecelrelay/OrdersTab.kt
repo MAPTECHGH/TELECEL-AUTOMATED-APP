@@ -126,9 +126,9 @@ class OrdersTab(host: MainActivity) : Tab(host) {
                     if (list.childCount == 0) {
                         footer.addView(c.stateBox(c.getString(if (q.isEmpty() && status.isEmpty()) R.string.no_orders else R.string.no_orders_match)))
                     } else if (page < pages) {
-                        footer.addView(c.button(c.getString(R.string.load_more, r.json.optInt("total") - list.childCount), "outlined") { loadMore() }.full())
+                        footer.addView(c.button(c.resources.getQuantityString(R.plurals.load_more, r.json.optInt("total") - list.childCount, r.json.optInt("total") - list.childCount), "outlined") { loadMore() }.full())
                     } else {
-                        footer.addView(c.muted(c.getString(R.string.end_of_list, r.json.optInt("total"))).apply { gravity = android.view.Gravity.CENTER })
+                        footer.addView(c.muted(c.resources.getQuantityString(R.plurals.end_of_list, r.json.optInt("total"), r.json.optInt("total"))).apply { gravity = android.view.Gravity.CENTER })
                     }
                 }
                 is ApiResult.Fail -> {

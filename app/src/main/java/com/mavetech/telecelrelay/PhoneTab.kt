@@ -119,7 +119,7 @@ class PhoneTab(host: MainActivity) : Tab(host) {
         })
         runBtn.text = c.getString(if (RelayState.running) R.string.stop_relay else R.string.start_relay)
         val waiting = Prefs.pendingSms(c).length()
-        pending.text = if (waiting > 0) c.getString(R.string.sms_waiting, waiting) else ""
+        pending.text = if (waiting > 0) c.resources.getQuantityString(R.plurals.sms_waiting, waiting, waiting) else ""
         pending.visibility = if (waiting > 0) View.VISIBLE else View.GONE
 
         val smsOk = c.checkSelfPermission(Manifest.permission.RECEIVE_SMS) == PackageManager.PERMISSION_GRANTED

@@ -133,8 +133,6 @@
     <string name="f_refunded">Refunded</string>
     <string name="no_orders">No orders yet.</string>
     <string name="no_orders_match">No orders match.</string>
-    <string name="load_more">Show more (%1$d left)</string>
-    <string name="end_of_list">All %1$d shown.</string>
     <string name="order_row_desc">%1$s, %2$s, %3$s. Opens details.</string>
     <string name="order_details">Order details</string>
     <string name="copy_reference">Copy reference</string>
@@ -181,7 +179,6 @@
     <string name="portal_blocked_line">Telecel page: blocked. %1$s</string>
     <string name="portal_loading_line">Telecel page: opening… %1$s</string>
     <string name="last_otp_line">Last OTP: %1$s (%2$s)</string>
-    <string name="sms_waiting">%1$d Telecel SMS waiting to be sent to the site.</string>
     <string name="phone_settings">Phone settings</string>
     <string name="phone_settings_why">All three are needed for the relay to work around the clock.</string>
     <string name="sms_why">So Telecel\'s sign-in code reaches the website by itself. Other messages are ignored.</string>
@@ -233,6 +230,19 @@
     <string name="alert_review_text">Open the app or the website to check them.</string>
     <string name="alert_otp_title">Telecel OTP received</string>
     <string name="alert_otp_text">Sent to the website to sign in.</string>
+    <string name="pill">%1$s  %2$s</string>
+    <plurals name="load_more">
+        <item quantity="one">Show more (%1$d left)</item>
+        <item quantity="other">Show more (%1$d left)</item>
+    </plurals>
+    <plurals name="end_of_list">
+        <item quantity="one">%1$d order shown.</item>
+        <item quantity="other">All %1$d orders shown.</item>
+    </plurals>
+    <plurals name="sms_waiting">
+        <item quantity="one">%1$d Telecel SMS waiting to be sent to the site.</item>
+        <item quantity="other">%1$d Telecel SMS waiting to be sent to the site.</item>
+    </plurals>
     <plurals name="alert_review_title">
         <item quantity="one">%1$d order needs review</item>
         <item quantity="other">%1$d orders need review</item>

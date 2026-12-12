@@ -32,11 +32,12 @@ class RelayService : Service() {
         const val ACTION_RELOAD = "reload"
         const val ACTION_TEST = "test"
         private const val NOTE_ID = 1
+        private const val WAKE_MS = 15 * 60_000L
 
         fun start(c: Context, action: String? = null) {
             val i = Intent(c, RelayService::class.java)
             if (action != null) i.action = action
-            if (Build.VERSION.SDK_INT >= 26) c.startForegroundService(i) else c.startService(i)
+            c.startForegroundService(i)
         }
 
         fun stop(c: Context) {
@@ -52,6 +53,7 @@ class RelayService : Service() {
     private var wake: PowerManager.WakeLock? = null
     private var wifi: WifiManager.WifiLock? = null
     private var lastNote = ""
+    @Volatile private var wakeAt = System.currentTimeMillis()
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -62,9 +64,11 @@ class RelayService : Service() {
         val n = note(getString(R.string.starting))
         if (Build.VERSION.SDK_INT >= 34) startForeground(NOTE_ID, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE) else startForeground(NOTE_ID, n)
 
+        // Held while the relay runs (it must answer the site at any hour), renewed every few minutes with a timeout
+        // so Android releases it by itself if the app ever stops renewing it.
         wake = (getSystemService(Context.POWER_SERVICE) as PowerManager).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "TelecelRelay:run").apply {
             setReferenceCounted(false)
-            acquire()
+            acquire(WAKE_MS)
         }
         @Suppress("DEPRECATION")
         val mode = if (Build.VERSION.SDK_INT >= 29) WifiManager.WIFI_MODE_FULL_LOW_LATENCY else WifiManager.WIFI_MODE_FULL_HIGH_PERF
@@ -206,6 +210,10 @@ class RelayService : Service() {
         var backoff = 2_000L
         while (running) {
             try {
+                if (System.currentTimeMillis() - wakeAt > 5 * 60_000L) {
+                    wakeAt = System.currentTimeMillis()
+                    wake?.acquire(WAKE_MS)
+                }
                 if (!Prefs.paired(this)) {
                     status(getString(R.string.status_not_paired), false)
                     Thread.sleep(5_000)

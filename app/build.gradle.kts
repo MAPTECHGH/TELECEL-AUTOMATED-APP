@@ -5,13 +5,13 @@ plugins {
 
 android {
     namespace = "com.mavetech.telecelrelay"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         // Same application ID and signing key as 1.x, so this installs over the old app and keeps its pairing.
         applicationId = "com.mavetech.telecelrelay"
         minSdk = 26
-        targetSdk = 35
+        targetSdk = 36
         versionCode = 3
         versionName = "2.0.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

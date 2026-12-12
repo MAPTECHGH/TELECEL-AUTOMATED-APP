@@ -43,6 +43,7 @@ class SmsReceiver : BroadcastReceiver() {
 /** Starts the relay again after the phone restarts or the app is updated. */
 class BootReceiver : BroadcastReceiver() {
     override fun onReceive(c: Context, intent: Intent) {
+        if (intent.action != Intent.ACTION_BOOT_COMPLETED && intent.action != Intent.ACTION_MY_PACKAGE_REPLACED) return
         if (Prefs.paired(c) && Prefs.wantRunning(c)) {
             try {
                 RelayService.start(c)

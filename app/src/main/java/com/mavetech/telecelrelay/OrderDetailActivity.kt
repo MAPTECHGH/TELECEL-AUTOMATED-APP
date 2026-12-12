@@ -75,7 +75,9 @@ class OrderDetailActivity : BaseActivity() {
             top.addView(heading(o.optString("recipient"), 22f).weight())
             top.addView(pill(look))
             addView(top.full())
-            addView(body("${Format.gb(o.optString("volumeGb"))} · ${o.optString("packageName")} · ${Format.money(o.optString("amount"))}"))
+            val gbText = Format.gb(o.optString("volumeGb"))
+            val pkgName = o.optString("packageName").takeIf { it.isNotEmpty() && it != "null" && it.replace(" ", "") != gbText.replace(" ", "") }
+            addView(body(listOfNotNull(gbText, pkgName, Format.money(o.optString("amount"))).joinToString(" · ")))
             addView(button(getString(R.string.copy_reference), "text") {
                 getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("Reference", o.optString("reference")))
                 Toast.makeText(this@OrderDetailActivity, R.string.copied, Toast.LENGTH_SHORT).show()

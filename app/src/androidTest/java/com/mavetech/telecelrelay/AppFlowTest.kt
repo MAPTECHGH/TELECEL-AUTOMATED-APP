@@ -167,6 +167,16 @@ class AppFlowTest {
         waitFor("App lock")
         shot("10-more")
 
+        // Dark theme
+        onView(allOf(withText("Dark"), isDisplayed())).perform(click())
+        Thread.sleep(1500)
+        onView(allOf(withText("Home"), isDisplayed())).perform(click())
+        waitFor("Delivered today", onScreen = false)
+        shot("10b-home-dark")
+        onView(allOf(withText("Orders"), isDisplayed())).perform(click())
+        waitFor("0201234567")
+        shot("10c-orders-dark")
+
         // The site removes the phone → "This phone was removed"
         revoke = true
         onView(allOf(withText("Home"), isDisplayed())).perform(click())

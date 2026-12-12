@@ -89,7 +89,7 @@ fun Context.muted(s: CharSequence, sp: Float = 13.5f) = text(s, sp, attrColor(co
 /** A status pill: symbol + words, never colour alone. */
 fun Context.pill(look: StatusLook): TextView = TextView(this).apply {
     val c = toneColor(look.tone)
-    text = "${look.symbol}  ${look.label}"
+    text = getString(R.string.pill, look.symbol, look.label)
     textSize = 12.5f
     setTypeface(typeface, Typeface.BOLD)
     setTextColor(c)
