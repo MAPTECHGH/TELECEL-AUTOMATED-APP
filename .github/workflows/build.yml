@@ -28,7 +28,16 @@ jobs:
           for f in app/build/test-results/testDebugUnitTest/*.xml; do grep -o '<testsuite [^>]*>' "$f"; done || true
       - name: Lint summary
         if: always()
-        run: grep -o 'severity="[A-Za-z]*"' app/build/reports/lint-results-debug.xml | sort | uniq -c || true
+        run: |
+          grep -o 'severity="[A-Za-z]*"' app/build/reports/lint-results-debug.xml | sort | uniq -c || true
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          r = ET.parse('app/build/reports/lint-results-debug.xml').getroot()
+          for i in r.findall('issue'):
+              loc = i.find('location')
+              where = (loc.get('file','').split('/app/')[-1] + ':' + loc.get('line','')) if loc is not None else ''
+              print('LINT', i.get('severity'), i.get('id'), where, '-', i.get('message'))
+          PY
       - name: Collect files
         run: |
           mkdir out
@@ -71,10 +80,16 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
           script: |
+            adb wait-for-device && adb shell 'while [ "$(getprop sys.boot_completed)" != "1" ]; do sleep 2; done'
+            adb shell input keyevent 82 && adb shell wm dismiss-keyguard && adb shell svc power stayon true
+            adb shell input keyevent 3
+            sleep 5
             adb install -r app/build/outputs/apk/debug/app-debug.apk
             adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
             adb shell am instrument -w -e class com.mavetech.telecelrelay.AppFlowTest com.mavetech.telecelrelay.test/androidx.test.runner.AndroidJUnitRunner | tee instrument.txt
             mkdir -p shots && adb pull /sdcard/Android/data/com.mavetech.telecelrelay/files/shots shots || true
+            adb exec-out screencap -p > shots/zz-screen-at-end.png || true
+            adb shell dumpsys window | grep -E "mCurrentFocus|mFocusedApp" > focus.txt || true
             adb logcat -d -s AndroidRuntime:E TestRunner:* > logcat.txt || true
       - name: Screenshots into the log
         if: always()
@@ -91,6 +106,7 @@ jobs:
       - name: Result
         if: always()
         run: |
+          cat focus.txt || true
           cat instrument.txt || true
           tail -50 logcat.txt || true
           grep -q "OK (1 test)" instrument.txt
