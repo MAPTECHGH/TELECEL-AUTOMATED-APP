@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand">#E60000</color>
+    <color name="brand_dark">#B30000</color>
+    <color name="icon_background">#FFFFFF</color>
+    <color name="splash_background">#FFFFFF</color>
+    <color name="tone_good">#15803D</color>
+    <color name="tone_warn">#B45309</color>
+    <color name="tone_bad">#B91C1C</color>
+    <color name="tone_info">#1D4ED8</color>
+    <color name="tone_muted">#525252</color>
+</resources>

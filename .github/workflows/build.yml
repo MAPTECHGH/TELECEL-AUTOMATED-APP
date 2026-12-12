@@ -1,0 +1,102 @@
+# Telecel Relay app: every push builds and checks the app.
+#  build   → unit tests, lint, signed release APK + Play bundle (.aab), kept as the "TelecelRelay" artifact.
+#  journey → installs the debug build on an Android emulator and runs the main journey against a fake website,
+#            saving a screenshot of each screen (printed into the log as well, between SHOT markers).
+name: Build Telecel Relay
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+      - name: Unit tests, lint, release APK and bundle
+        run: gradle --no-daemon testDebugUnitTest lintDebug assembleRelease bundleRelease
+      - name: Unit test results
+        if: always()
+        run: |
+          for f in app/build/test-results/testDebugUnitTest/*.xml; do grep -o '<testsuite [^>]*>' "$f"; done || true
+      - name: Lint summary
+        if: always()
+        run: grep -o 'severity="[A-Za-z]*"' app/build/reports/lint-results-debug.xml | sort | uniq -c || true
+      - name: Collect files
+        run: |
+          mkdir out
+          cp app/build/outputs/apk/release/app-release.apk out/TelecelRelay.apk
+          cp app/build/outputs/bundle/release/app-release.aab out/TelecelRelay.aab
+          cp app/build/reports/lint-results-debug.html out/lint-report.html || true
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TelecelRelay
+          path: out/
+          retention-days: 90
+
+  journey:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Build debug and test APKs
+        run: gradle --no-daemon assembleDebug assembleDebugAndroidTest
+      - name: Run the journey on an emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: |
+            adb install -r app/build/outputs/apk/debug/app-debug.apk
+            adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+            adb shell am instrument -w -e class com.mavetech.telecelrelay.AppFlowTest com.mavetech.telecelrelay.test/androidx.test.runner.AndroidJUnitRunner | tee instrument.txt
+            mkdir -p shots && adb pull /sdcard/Android/data/com.mavetech.telecelrelay/files/shots shots || true
+            adb logcat -d -s AndroidRuntime:E TestRunner:* > logcat.txt || true
+      - name: Screenshots into the log
+        if: always()
+        run: |
+          pip install --quiet pillow
+          python3 - <<'PY'
+          import base64, glob, io, os
+          from PIL import Image
+          for p in sorted(glob.glob('shots/**/*.png', recursive=True)):
+              im = Image.open(p).convert('RGB'); im.thumbnail((360, 800))
+              b = io.BytesIO(); im.save(b, 'JPEG', quality=70)
+              print('SHOT-BEGIN', os.path.basename(p)); print(base64.b64encode(b.getvalue()).decode()); print('SHOT-END')
+          PY
+      - name: Result
+        if: always()
+        run: |
+          cat instrument.txt || true
+          tail -50 logcat.txt || true
+          grep -q "OK (1 test)" instrument.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: journey-screenshots
+          path: shots/
+          retention-days: 30

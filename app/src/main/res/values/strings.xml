@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Telecel Relay</string>
+    <string name="logo_desc">Site logo</string>
+    <string name="loading">Loading…</string>
+    <string name="retry">Try again</string>
+    <string name="close">Close</string>
+    <string name="cancel">Cancel</string>
+    <string name="back">Back</string>
+    <string name="next">Next</string>
+    <string name="skip">Skip</string>
+    <string name="get_started">Get started</string>
+    <string name="page_of">Page %1$d of %2$d</string>
+    <string name="no_app_for_link">No app on this phone can open that link.</string>
+
+    <!-- Tabs -->
+    <string name="tab_home">Home</string>
+    <string name="tab_orders">Orders</string>
+    <string name="tab_activity">Activity</string>
+    <string name="tab_phone">Phone</string>
+    <string name="tab_more">More</string>
+    <string name="signed_in_as">Signed in as %1$s</string>
+
+    <!-- Developer -->
+    <string name="developed_by_label">Developed by</string>
+    <string name="whatsapp_us">WhatsApp us</string>
+    <string name="website">Website</string>
+    <string name="need_help">Need help?</string>
+    <string name="about">About</string>
+    <string name="version_line">Version %1$s (build %2$d)</string>
+
+    <!-- Onboarding -->
+    <string name="ob1_title">Your Telecel orders, sent from this phone</string>
+    <string name="ob1_text">This app connects to your website and sends its Telecel requests (sign-in, balances and orders) from this phone\'s internet. You can also follow orders and activity here.</string>
+    <string name="ob1_note">Keep this phone on charge and online, with the app running.</string>
+    <string name="ob2_title">Reads only Telecel\'s sign-in code</string>
+    <string name="ob2_text">When Telecel texts its sign-in code, the app sends it to your website so the Telecel account signs in by itself. Messages that are not Telecel\'s sign-in code are ignored and never leave the phone.</string>
+    <string name="ob2_note">You can still type the code on the website if you don\'t allow this.</string>
+    <string name="ob3_title">Stay informed and keep running</string>
+    <string name="ob3_text">Allow notifications to hear about orders that need review and relay problems. Turn off battery saving so Android doesn\'t stop the relay.</string>
+    <string name="ob3_note">Each of these can be changed later on the Phone and More screens.</string>
+    <string name="allow_sms">Allow reading Telecel\'s sign-in SMS</string>
+    <string name="sms_allowed">Reading Telecel\'s SMS: allowed ✓</string>
+    <string name="allow_notify">Allow notifications</string>
+    <string name="notify_allowed">Notifications: allowed ✓</string>
+    <string name="battery_off">Turn off battery saving for this app</string>
+    <string name="battery_ok">Battery saving: off for this app ✓</string>
+
+    <!-- Pairing -->
+    <string name="pair_title">Connect to your site</string>
+    <string name="pair_sub">On the website open Admin → Relay phone, then use QR code login.</string>
+    <string name="qr_login">QR code login</string>
+    <string name="qr_hint">Opens the camera. Scan the QR code shown on the website; it signs this phone in as that admin.</string>
+    <string name="or_code">Or use a pairing code</string>
+    <string name="site_label">Site address</string>
+    <string name="site_help">For example https://yoursite.com</string>
+    <string name="code_label">Pairing code</string>
+    <string name="code_help">8 digits, from Admin → Relay phone → Make pairing code</string>
+    <string name="name_label">Name for this phone (optional)</string>
+    <string name="name_help">Shown on the website, e.g. "Shop phone"</string>
+    <string name="pair">Pair</string>
+    <string name="pairing">Pairing…</string>
+    <string name="site_error">Enter the site address, starting with https://</string>
+    <string name="code_error">The pairing code has 8 digits.</string>
+    <string name="qr_wrong">That isn\'t a Telecel Relay QR code. Use the one from Admin → Relay phone → QR code login.</string>
+    <string name="qr_unavailable">The scanner couldn\'t start. Update Google Play services, or use the pairing code instead.</string>
+    <string name="confirm_pair_title">Pair with this site?</string>
+    <string name="confirm_pair_text">This phone will send Telecel requests for, and show orders from:\n\n%1$s\n\nOnly continue if this is your website.</string>
+    <string name="removed_title">This phone was removed</string>
+    <string name="pair_again">Pair again</string>
+
+    <!-- Errors -->
+    <string name="err_offline">No internet connection. Check Wi-Fi or mobile data and try again.</string>
+    <string name="err_unreachable">Couldn\'t reach the website. Check the internet and try again.</string>
+    <string name="err_server">The website had a problem (code %1$d). Try again in a moment.</string>
+    <string name="err_revoked">The website no longer accepts this phone. It was removed on the site, or the phone\'s date and time are wrong. Pair it again.</string>
+    <string name="err_not_admin">Pair this phone again with QR code login from an admin account to see orders and activity.</string>
+    <string name="err_not_found">Not found.</string>
+    <string name="err_not_paired">This phone isn\'t paired.</string>
+    <string name="err_keystore">This phone couldn\'t store the key safely. Restart the phone and try again.</string>
+    <string name="err_too_many">Too many tries. Wait 15 minutes, then try again.</string>
+
+    <!-- Lock -->
+    <string name="unlock">Unlock</string>
+    <string name="unlock_title">Unlock Telecel Relay</string>
+    <string name="unlock_subtitle">Use your fingerprint, face or the phone\'s PIN</string>
+    <string name="lock_message">The app is locked. Orders show customers\' numbers.</string>
+    <string name="lock_failed">Not unlocked: %1$s</string>
+    <string name="lock_unavailable">Set a screen lock (PIN, pattern or fingerprint) on this phone first.</string>
+
+    <!-- Home -->
+    <string name="this_phone">This phone</string>
+    <string name="relay_ready">Ready</string>
+    <string name="relay_stopped">Stopped</string>
+    <string name="relay_connecting">Connecting</string>
+    <string name="portal_blocked">Telecel blocked</string>
+    <string name="portal_loading">Opening Telecel</string>
+    <string name="last_contact">Last contact with the site: %1$s</string>
+    <string name="requests_since_start">Telecel requests since the relay started: %1$d</string>
+    <string name="last_request">Last: %1$s (%2$s)</string>
+    <string name="test_result">Test: %1$s</string>
+    <string name="test_telecel">Test Telecel</string>
+    <string name="testing">Testing…</string>
+    <string name="reload_page">Reload Telecel page</string>
+    <string name="notice_from_site">Notice</string>
+    <string name="site_says_offline">The website can\'t reach the relay phone right now, so orders are waiting.</string>
+    <string name="today">Today</string>
+    <string name="delivered_today">Delivered today</string>
+    <string name="sales_today">Delivered value today</string>
+    <string name="waiting_now">Waiting to send</string>
+    <string name="needs_review_now">Need review</string>
+    <string name="failed_refunded_today">Failed / refunded today</string>
+    <string name="route_label">Requests go through</string>
+    <string name="route_phone">This phone</string>
+    <string name="route_server">The server</string>
+    <string name="telecel_accounts">Telecel accounts</string>
+    <string name="no_accounts">No Telecel account is switched on.</string>
+    <string name="signed_in">Signed in</string>
+    <string name="signed_out">Signed out</string>
+    <string name="waiting_otp">Waiting for OTP</string>
+    <string name="switched_off">Off</string>
+    <string name="package_line">%1$s: %2$s (read %3$s)</string>
+    <string name="updated_at">Updated %1$s</string>
+
+    <!-- Orders -->
+    <string name="search_orders">Search reference, number or customer</string>
+    <string name="f_all">All</string>
+    <string name="f_queued">Queued</string>
+    <string name="f_processing">Processing</string>
+    <string name="f_delivered">Delivered</string>
+    <string name="f_review">Needs review</string>
+    <string name="f_failed">Failed</string>
+    <string name="f_refunded">Refunded</string>
+    <string name="no_orders">No orders yet.</string>
+    <string name="no_orders_match">No orders match.</string>
+    <string name="load_more">Show more (%1$d left)</string>
+    <string name="end_of_list">All %1$d shown.</string>
+    <string name="order_row_desc">%1$s, %2$s, %3$s. Opens details.</string>
+    <string name="order_details">Order details</string>
+    <string name="copy_reference">Copy reference</string>
+    <string name="copied">Copied</string>
+    <string name="d_customer">Customer</string>
+    <string name="d_channel">Placed through</string>
+    <string name="d_client_ref">Client reference</string>
+    <string name="d_placed">Placed</string>
+    <string name="d_sent">Sent to Telecel</string>
+    <string name="d_completed">Finished</string>
+    <string name="d_sent_with">Telecel account · package</string>
+    <string name="d_gb">GB on Telecel\'s list (before → after)</string>
+    <string name="d_next_check">Next check on Telecel\'s list</string>
+    <string name="d_reply">Telecel\'s reply</string>
+    <string name="d_note">Admin note</string>
+    <string name="timeline">Timeline</string>
+    <string name="view_only_note">View only. To refund, resend or mark delivered, use the website.</string>
+
+    <!-- Activity -->
+    <string name="act_telecel">Telecel log</string>
+    <string name="act_phone">Phone requests</string>
+    <string name="no_activity">Nothing here yet.</string>
+    <string name="load_older">Show older</string>
+    <string name="end_of_activity">That\'s everything.</string>
+    <string name="lvl_info">Info</string>
+    <string name="lvl_warning">Warning</string>
+    <string name="lvl_problem">Problem</string>
+    <string name="j_answered">Answered</string>
+    <string name="j_blocked">Blocked</string>
+    <string name="j_running">On the phone</string>
+    <string name="j_lost">No answer</string>
+    <string name="j_not_sent">Not sent</string>
+    <string name="j_not_picked">Not picked up</string>
+    <string name="j_telecel_code">Telecel %1$s</string>
+    <string name="j_took">%1$.1fs</string>
+
+    <!-- Phone -->
+    <string name="relay_title">Relay</string>
+    <string name="start_relay">Start relay</string>
+    <string name="stop_relay">Stop relay</string>
+    <string name="site_line">Website: %1$s</string>
+    <string name="relay_line">Relay: %1$s</string>
+    <string name="portal_ready_line">Telecel page: ready ✓</string>
+    <string name="portal_blocked_line">Telecel page: blocked. %1$s</string>
+    <string name="portal_loading_line">Telecel page: opening… %1$s</string>
+    <string name="last_otp_line">Last OTP: %1$s (%2$s)</string>
+    <string name="sms_waiting">%1$d Telecel SMS waiting to be sent to the site.</string>
+    <string name="phone_settings">Phone settings</string>
+    <string name="phone_settings_why">All three are needed for the relay to work around the clock.</string>
+    <string name="sms_why">So Telecel\'s sign-in code reaches the website by itself. Other messages are ignored.</string>
+    <string name="notify_why">For the running notification and the alerts you switch on under More.</string>
+    <string name="battery_why">So Android doesn\'t pause the relay while the screen is off.</string>
+    <string name="starting">Starting…</string>
+    <string name="status_connected">Connected</string>
+    <string name="status_not_paired">Not paired</string>
+    <string name="status_refused">The website refused this phone. Pair it again, or fix the date and time.</string>
+    <string name="status_site_error">The website answered %1$d; trying again</string>
+    <string name="status_no_site">Can\'t reach the website; trying again</string>
+    <string name="status_no_internet">No internet; trying again</string>
+
+    <!-- More -->
+    <string name="appearance">Appearance</string>
+    <string name="theme_system">Phone</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="security">Security</string>
+    <string name="app_lock">App lock</string>
+    <string name="app_lock_help">Ask for fingerprint, face or the phone\'s PIN when the app is opened, and after a minute away. The relay keeps working while the app is locked.</string>
+    <string name="notifications">Notifications</string>
+    <string name="n_orders">Orders that need review</string>
+    <string name="n_relay">Relay problems (offline, Telecel blocked, removed)</string>
+    <string name="n_otp">Telecel OTP received</string>
+    <string name="notifications_help">Phone notifications must also be allowed (Phone tab).</string>
+    <string name="privacy">Privacy</string>
+    <string name="privacy_text">What this app does with data:\n\n• It connects only to the website you paired it with, and to Telecel\'s Enterprise Request Portal.\n• SMS: only messages from Telecel or containing a Telecel sign-in code are read and sent to your website. Other messages are ignored.\n• Telecel requests from your website pass through this phone. Passwords and Telecel tokens are used in memory only and are not saved on the phone.\n• The website receives this phone\'s battery level, charging state, network type, model and app version, to show the relay\'s health.\n• Orders and activity are shown from your website and are not stored on the phone.\n• The key that pairs this phone is encrypted with the phone\'s secure hardware keystore.\n• No ads, no analytics, no tracking.\n\nTo remove access: tap Unpair here, or remove the phone on the website (Admin → Relay phone).</string>
+    <string name="this_connection">This connection</string>
+    <string name="unpair_help">Stops the relay and makes this phone forget the website. You\'ll need a new QR code or pairing code to connect again.</string>
+    <string name="unpair">Unpair this phone</string>
+    <string name="unpair_confirm_title">Unpair?</string>
+    <string name="unpair_confirm_text">The relay stops and this phone forgets the website. If this phone is the relay, orders will wait until a phone is connected again.</string>
+
+    <!-- Update -->
+    <string name="update_title">Update needed</string>
+    <string name="update_text">This version (%1$s, build %2$d) is older than your website allows. Install the new version. The relay keeps sending orders meanwhile.</string>
+    <string name="download_update">Download the update</string>
+    <string name="check_again">Check again</string>
+
+    <!-- Notifications -->
+    <string name="ch_service">Relay running</string>
+    <string name="ch_relay">Relay problems</string>
+    <string name="ch_orders">Orders needing review</string>
+    <string name="ch_otp">Telecel OTP</string>
+    <string name="alert_offline_title">Relay can\'t reach the website</string>
+    <string name="alert_offline_text">For over 2 minutes. Orders wait until it\'s back. Check this phone\'s internet.</string>
+    <string name="alert_blocked_title">Telecel\'s page is blocked on this phone</string>
+    <string name="alert_review_text">Open the app or the website to check them.</string>
+    <string name="alert_otp_title">Telecel OTP received</string>
+    <string name="alert_otp_text">Sent to the website to sign in.</string>
+    <plurals name="alert_review_title">
+        <item quantity="one">%1$d order needs review</item>
+        <item quantity="other">%1$d orders need review</item>
+    </plurals>
+</resources>
